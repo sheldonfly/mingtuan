@@ -1,0 +1,357 @@
+@import '../../styles/tokens.scss';
+@import '../../styles/mixins.scss';
+
+.group-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: $bg;
+
+  &__scroll {
+    flex: 1;
+    height: 100vh;
+  }
+
+  &__bottom-spacer {
+    height: 160rpx;
+  }
+}
+
+.group-hero {
+  position: relative;
+  margin: 32rpx 32rpx 0;
+  padding: 48rpx;
+  border-radius: 32rpx;
+  overflow: hidden;
+
+  &--violet {
+    background: linear-gradient(135deg, #7c52d6, #6f3ea1);
+  }
+
+  &--orange {
+    background: linear-gradient(135deg, #f08c4a, #d85f3a);
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  &__circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+
+    &--tr {
+      top: 0;
+      right: 0;
+      width: 240rpx;
+      height: 240rpx;
+      transform: translate(50%, -50%);
+    }
+
+    &--bl {
+      bottom: 0;
+      left: 0;
+      width: 180rpx;
+      height: 180rpx;
+      transform: translate(-50%, 50%);
+    }
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    margin-bottom: 6rpx;
+  }
+
+  &__title {
+    color: #fff;
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    line-height: 1.3;
+  }
+
+  &__badge {
+    font-size: 20rpx;
+    padding: 2rpx 12rpx;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-weight: $fw-semibold;
+
+    Text {
+      line-height: 1.4;
+    }
+  }
+
+  &__desc {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: $fs-sm;
+    margin-top: 8rpx;
+    line-height: 1.5;
+  }
+
+  &__notice {
+    margin-top: 16rpx;
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 10rpx;
+    padding: 12rpx 24rpx;
+    border-radius: 16rpx;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &__notice-icon {
+    width: 32rpx;
+    height: 32rpx;
+    flex-shrink: 0;
+  }
+
+  &__notice-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 22rpx;
+  }
+
+  &__cta {
+    margin-top: 32rpx;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 12rpx;
+    padding: 18rpx 40rpx;
+    background: #fff;
+    border-radius: 24rpx;
+    box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.18);
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    line-height: 1.4;
+    border: none;
+
+    &::after {
+      border: none;
+    }
+
+    &--violet {
+      color: #5d3aa6;
+    }
+
+    &--orange {
+      color: #c4502a;
+    }
+
+    &--hover {
+      opacity: 0.92;
+      transform: scale(0.97);
+    }
+  }
+
+  &__cta-icon {
+    width: 36rpx;
+    height: 36rpx;
+    flex-shrink: 0;
+  }
+
+  &__cta-chevron {
+    font-size: 32rpx;
+    line-height: 1;
+  }
+}
+
+.group-section {
+  margin: 48rpx 32rpx 0;
+
+  &--last {
+    margin-bottom: 32rpx;
+  }
+
+  &__title {
+    display: block;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $fg;
+    margin-bottom: 24rpx;
+  }
+}
+
+// ── Steps grid 4 列 ──
+.group-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+
+.group-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 24rpx 16rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.04);
+
+  &__icon {
+    width: 88rpx;
+    height: 88rpx;
+    border-radius: 24rpx;
+    @include flex-center;
+    background: linear-gradient(135deg, #fde9c7, #fff3df);
+    overflow: hidden;
+
+    &--image {
+      background: #fff7ed;
+      border-radius: 26rpx;
+      box-shadow: 0 8rpx 20rpx rgba(224, 82, 82, 0.14);
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  &__label {
+    font-size: 22rpx;
+    font-weight: $fw-medium;
+    color: $fg;
+    text-align: center;
+  }
+
+  &__desc {
+    font-size: 20rpx;
+    color: $muted;
+    text-align: center;
+    line-height: 1.3;
+  }
+}
+
+// ── Quick Templates 3 列 ──
+.group-templates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+.group-template {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  padding: 28rpx 16rpx;
+  border-radius: 24rpx;
+  transition: opacity 0.2s;
+
+  &:active {
+    opacity: 0.85;
+  }
+
+  &__icon {
+    width: 76rpx;
+    height: 76rpx;
+    display: block;
+  }
+
+  &__name {
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+  }
+
+  &--green {
+    background: #f0fdf4;
+    color: #16a34a;
+  }
+
+  &--amber {
+    background: #fffbeb;
+    color: #d97706;
+  }
+
+  &--pink {
+    background: #fdf2f8;
+    color: #db2777;
+  }
+
+  &--blue {
+    background: #eff6ff;
+    color: #2563eb;
+  }
+
+  &--purple {
+    background: #faf5ff;
+    color: #9333ea;
+  }
+
+  &--orange {
+    background: #fff7ed;
+    color: #ea580c;
+  }
+}
+
+// ── Merchant features ──
+.group-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.group-feature {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.04);
+
+  &__icon {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 16rpx;
+    background: #fff7ed;
+    @include flex-center;
+    flex-shrink: 0;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4rpx;
+  }
+
+  &__title {
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $fg;
+  }
+
+  &__desc {
+    font-size: 22rpx;
+    color: $muted;
+  }
+
+  &__chevron {
+    margin-left: auto;
+    font-size: 32rpx;
+    color: #d1d5db;
+    line-height: 1;
+  }
+}

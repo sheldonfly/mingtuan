@@ -1,0 +1,337 @@
+@import '../../styles/tokens.scss';
+
+/* ===== Page ===== */
+.cc-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 64rpx;
+}
+
+/* ===== Tabs ===== */
+.cc-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  padding: 0 32rpx;
+  background: $surface;
+  border-bottom: 1rpx solid $divider;
+
+  &__item {
+    position: relative;
+    flex: 1;
+    padding: 24rpx 0;
+    text-align: center;
+  }
+
+  &__label {
+    font-size: $fs-base;
+    font-weight: $fw-medium;
+    color: $muted;
+
+    &--active {
+      color: $fg;
+      font-weight: $fw-semibold;
+    }
+  }
+
+  &__count {
+    font-size: $fs-sm;
+    color: $muted-3;
+    margin-left: 6rpx;
+  }
+
+  &__indicator {
+    position: absolute;
+    bottom: 0;
+    left: 30%;
+    right: 30%;
+    height: 6rpx;
+    border-radius: 999rpx;
+    background: $brand-grad-2;
+  }
+}
+
+/* ===== Banner ===== */
+.cc-banner-wrap {
+  padding: 24rpx 32rpx 16rpx;
+}
+
+.cc-banner {
+  width: 100%;
+  height: 192rpx;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $brand-grad;
+  box-sizing: border-box;
+  box-shadow: $shadow-button;
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8rpx;
+  }
+
+  &__title {
+    font-size: $fs-2xl;
+    font-weight: $fw-bold;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  &__sub {
+    font-size: $fs-sm;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &__icon {
+    font-size: 88rpx;
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* ===== List ===== */
+.cc-list {
+  flex: 1;
+  padding: 16rpx 32rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+
+  &__pad {
+    height: 96rpx;
+  }
+}
+
+/* ===== Empty ===== */
+.cc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 160rpx 0;
+
+  &__icon {
+    width: 144rpx;
+    height: 144rpx;
+    border-radius: 999rpx;
+    background: $bg-2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24rpx;
+  }
+
+  &__icon-text {
+    font-size: 60rpx;
+    color: $muted-3;
+  }
+
+  &__text {
+    font-size: $fs-base;
+    color: $muted;
+  }
+}
+
+/* ===== Card ===== */
+.cc-card {
+  position: relative;
+  background: $surface;
+  border-radius: 28rpx;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+
+  &--used {
+    opacity: 0.6;
+  }
+
+  &__top {
+    display: flex;
+  }
+
+  /* 左侧金额块 */
+  &__amount {
+    position: relative;
+    width: 200rpx;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32rpx 0;
+    color: #fff;
+  }
+
+  &__yuan {
+    font-size: $fs-md;
+    font-weight: $fw-medium;
+    color: #fff;
+    line-height: 1;
+  }
+
+  &__num {
+    font-size: 72rpx;
+    font-weight: $fw-bold;
+    color: #fff;
+    line-height: 1;
+    margin-top: 8rpx;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__cond {
+    font-size: $fs-xs;
+    color: #fff;
+    opacity: 0.85;
+    margin-top: 12rpx;
+  }
+
+  /* 缺口圆点（背景色 = 页面背景） */
+  &__notch {
+    position: absolute;
+    right: -16rpx;
+    width: 32rpx;
+    height: 32rpx;
+    border-radius: 999rpx;
+    background: $bg;
+  }
+
+  &__notch--top {
+    top: calc(50% - 56rpx);
+  }
+
+  &__notch--mid {
+    top: calc(50% - 16rpx);
+  }
+
+  &__notch--bottom {
+    top: calc(50% + 24rpx);
+  }
+
+  /* 右侧信息 */
+  &__info {
+    flex: 1;
+    padding: 24rpx 24rpx 24rpx 32rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200rpx;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    margin-bottom: 8rpx;
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    font-size: $fs-base;
+    font-weight: $fw-semibold;
+    color: $fg;
+  }
+
+  &__badge {
+    background: $violet-soft;
+    border-radius: 8rpx;
+    padding: 4rpx 12rpx;
+    display: flex;
+    align-items: center;
+  }
+
+  &__badge-text {
+    font-size: $fs-xs;
+    color: $violet;
+    line-height: 1.2;
+    font-weight: $fw-medium;
+  }
+
+  &__scope {
+    font-size: $fs-sm;
+    color: $muted;
+  }
+
+  &__expire {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    margin-top: 12rpx;
+  }
+
+  &__expire-icon {
+    font-size: $fs-sm;
+    color: $muted;
+  }
+
+  &__expire-text {
+    font-size: $fs-sm;
+    color: $muted;
+  }
+
+  /* 底部操作区 */
+  &__action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 32rpx;
+    background: $bg-2;
+    border-top: 2rpx dashed $divider;
+  }
+
+  &__action-meta {
+    font-size: $fs-sm;
+    color: $muted;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-right: 16rpx;
+  }
+
+  &__btn-used {
+    font-size: $fs-sm;
+    color: $muted-3;
+    font-weight: $fw-medium;
+  }
+
+  &__claimed {
+    display: flex;
+    align-items: center;
+    gap: 6rpx;
+  }
+
+  &__claimed-check {
+    font-size: $fs-sm;
+    color: $emerald;
+    font-weight: $fw-bold;
+  }
+
+  &__claimed-text {
+    font-size: $fs-sm;
+    color: $emerald;
+    font-weight: $fw-medium;
+  }
+
+  &__btn {
+    padding: 12rpx 32rpx;
+    border-radius: 999rpx;
+    background: $brand-grad;
+
+    &--loading {
+      opacity: 0.7;
+    }
+  }
+
+  &__btn-text {
+    font-size: $fs-sm;
+    font-weight: $fw-bold;
+    color: #fff;
+  }
+}

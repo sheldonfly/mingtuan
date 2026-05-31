@@ -1,0 +1,370 @@
+@import '../../app.scss';
+
+.rl-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f9fafb;
+}
+
+.rl-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx;
+  height: 88rpx;
+  background: rgba(255, 255, 255, 0.95);
+
+  &__back {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1f2937;
+    font-size: 36rpx;
+    line-height: 1;
+  }
+
+  &__title {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  &__placeholder {
+    width: 64rpx;
+    height: 64rpx;
+  }
+}
+
+.rl-scroll {
+  flex: 1;
+  height: 0;
+}
+
+.rl-body {
+  padding: 24rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 商家+商品概览 */
+.rl-summary {
+  background: #ffffff;
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.04), 0 0 0 1rpx rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.rl-merchant {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 32rpx 32rpx 24rpx;
+
+  &__avatar {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    background: #ffedd5;
+    color: #ea580c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28rpx;
+    font-weight: 500;
+    box-shadow: 0 0 0 4rpx #fff7ed;
+    flex-shrink: 0;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 26rpx;
+    font-weight: 500;
+    color: #1f2937;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+    margin-top: 8rpx;
+    font-size: 22rpx;
+    color: #9ca3af;
+  }
+
+  &__stat {
+    display: flex;
+    align-items: center;
+    gap: 6rpx;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__icon {
+    font-size: 22rpx;
+    line-height: 1;
+  }
+}
+
+.rl-divider {
+  height: 1rpx;
+  background: rgba(0, 0, 0, 0.06);
+  margin: 0 32rpx;
+}
+
+.rl-product {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+  padding: 24rpx 32rpx 32rpx;
+
+  &__thumb {
+    position: relative;
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 24rpx;
+    overflow: hidden;
+    background: #f9fafb;
+    flex-shrink: 0;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    padding: 4rpx 0;
+  }
+
+  &__name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 26rpx;
+    font-weight: 500;
+    color: #1f2937;
+    line-height: 1.45;
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8rpx;
+    margin-top: 16rpx;
+  }
+
+  &__symbol {
+    font-size: 22rpx;
+    font-weight: 500;
+    color: #ea580c;
+  }
+
+  &__price {
+    font-size: 36rpx;
+    font-weight: 500;
+    color: #ea580c;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  &__origin {
+    font-size: 22rpx;
+    color: #9ca3af;
+    text-decoration: line-through;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 列表 */
+.rl-list {
+  background: #ffffff;
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.04), 0 0 0 1rpx rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    padding: 32rpx 32rpx 16rpx;
+  }
+
+  &__title {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  &__count {
+    padding: 2rpx 12rpx;
+    border-radius: 999rpx;
+    background: #fff7ed;
+    color: #ea580c;
+    font-size: 20rpx;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  &__body {
+    padding: 0 32rpx 32rpx;
+  }
+
+  &__skeleton {
+    padding: 0 32rpx 32rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+  }
+
+  &__skel-item {
+    height: 200rpx;
+    border-radius: 24rpx;
+    background: #f3f4f6;
+  }
+}
+
+/* 评价 */
+.rl-review {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 0;
+
+  &__avatar {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 50%;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24rpx;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 4rpx;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__name {
+    font-size: 26rpx;
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  &__time {
+    font-size: 22rpx;
+    color: #9ca3af;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__purchased {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    margin-top: 12rpx;
+  }
+
+  &__purchased-thumb {
+    width: 32rpx;
+    height: 32rpx;
+    border-radius: 6rpx;
+    overflow: hidden;
+    background: #f9fafb;
+    flex-shrink: 0;
+  }
+
+  &__purchased-img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__purchased-name {
+    font-size: 22rpx;
+    color: #9ca3af;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__stars {
+    display: flex;
+    align-items: center;
+    gap: 4rpx;
+    margin-top: 12rpx;
+  }
+
+  &__star {
+    font-size: 24rpx;
+    color: #e5e7eb;
+    line-height: 1;
+
+    &--on {
+      color: #f59e0b;
+    }
+  }
+
+  &__text {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 26rpx;
+    color: rgba(31, 41, 55, 0.8);
+    line-height: 1.6;
+  }
+
+  &__imgs {
+    display: flex;
+    gap: 16rpx;
+    margin-top: 20rpx;
+  }
+
+  &__img-wrap {
+    position: relative;
+    width: 144rpx;
+    height: 144rpx;
+    border-radius: 16rpx;
+    overflow: hidden;
+    background: #f9fafb;
+    flex-shrink: 0;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__sep {
+    height: 1rpx;
+    background: #f9fafb;
+    margin: 0;
+  }
+}
+
+.rl-bottom-spacer {
+  height: 48rpx;
+}

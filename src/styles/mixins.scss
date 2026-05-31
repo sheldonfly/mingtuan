@@ -1,0 +1,63 @@
+// 注意：使用本文件的 SCSS 必须先 @import 'tokens.scss'，再 @import 'mixins.scss'。
+// 这里不再使用 @use 防止与 @import 同时存在导致变量重复定义。
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@mixin tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+@mixin pill($bg: $brand-light, $color: $brand-2) {
+  display: inline-flex;
+  align-items: center;
+  border-radius: $radius-pill;
+  background: $bg;
+  color: $color;
+}
+
+@mixin card-surface {
+  background: $surface;
+  border: 1px solid $border-2;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-soft;
+}
+
+@mixin gradient-button {
+  background: $brand-grad;
+  color: $surface;
+  box-shadow: $shadow-button;
+}
+
+@mixin safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0) + 24px);
+}

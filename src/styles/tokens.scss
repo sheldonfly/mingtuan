@@ -1,0 +1,97 @@
+// 设计令牌：与 Next.js 端 src/app/globals.css 中 OKLCH 色彩体系一一对应
+// 小程序不支持 oklch()，统一使用接近视觉的 hex/rgb 备用值
+
+// ─── 品牌色（橙红） ───
+$brand: #e05252;
+$brand-2: #c43b3b;
+$brand-3: #9f2f2f;
+$brand-light: #fff1f1;
+$brand-light-2: #ffe8e8;
+$brand-dark: #c43b3b;
+$brand-grad: linear-gradient(135deg, #{$brand}, #{$brand-2});
+$brand-grad-2: linear-gradient(90deg, #{$brand}, #{$brand-2});
+
+// ─── 紫色（任务/分销） ───
+$violet: #7651d1;
+$violet-2: #b060c5;
+$violet-3: #8e63d6;
+$violet-soft: #f0ebff;
+$violet-grad: linear-gradient(135deg, #{$violet}, #{$violet-2});
+
+// ─── 绿色（成功/钱包） ───
+$emerald: #16845f;
+$emerald-2: #2f8b75;
+$emerald-3: #5bbf9c;
+$emerald-soft: #ecf8f3;
+$emerald-grad: linear-gradient(135deg, #{$emerald-2}, #{$emerald-3});
+
+// ─── 蓝色 ───
+$blue: #2b7fbf;
+$blue-2: #4aa3df;
+$blue-soft: #edf6ff;
+
+// ─── 琥珀色 ───
+$amber: #b97714;
+$amber-soft: #fff7dd;
+
+// ─── 中性 ───
+$bg: #fdfbf7;
+$bg-2: #faf6f0;
+$surface: #ffffff;
+$fg: #2b211d;
+$fg-soft: #5b514b;
+$muted: #81756f;
+$muted-2: #6f6258;
+$muted-3: #b9aea8;
+$divider: #f3efeb;
+$divider-2: #ece6e1;
+$border: rgba(0, 0, 0, 0.045);
+$border-2: rgba(0, 0, 0, 0.03);
+$strike: #b8aca2;
+
+// ─── 状态色 ───
+$destructive: #ef4444;
+$warning: #f3a42c;
+
+// ─── 圆角 ───
+$radius-sm: 12px;
+$radius: 16px;
+$radius-md: 22px;
+$radius-lg: 28px;
+$radius-xl: 32px;
+$radius-pill: 999px;
+
+// ─── 阴影 ───
+$shadow-card: 0 2px 8px rgba(33, 24, 18, 0.045), 0 0 0 1px rgba(33, 24, 18, 0.018);
+$shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.015);
+$shadow-floating: 0 16px 28px rgba(224, 82, 82, 0.28);
+$shadow-button: 0 12px 24px rgba(224, 82, 82, 0.22);
+
+// ─── 字号（rpx 单位制） ───
+$fs-xxs: 20px;
+$fs-xs: 22px;
+$fs-sm: 24px;
+$fs-md: 26px;
+$fs-base: 28px;
+$fs-lg: 30px;
+$fs-xl: 32px;
+$fs-2xl: 36px;
+$fs-3xl: 40px;
+$fs-4xl: 50px;
+
+// ─── 字重 ───
+$fw-regular: 400;
+$fw-medium: 400;
+$fw-semibold: 500;
+$fw-bold: 500;
+$fw-black: 600;
+
+// ─── 间距 ───
+$sp-1: 8px;
+$sp-2: 12px;
+$sp-3: 16px;
+$sp-4: 20px;
+$sp-5: 24px;
+$sp-6: 28px;
+$sp-7: 32px;
+$sp-8: 36px;

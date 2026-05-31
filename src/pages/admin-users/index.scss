@@ -1,0 +1,278 @@
+@import '../../app.scss';
+
+.au-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #faf6f1;
+}
+
+.au-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.03);
+
+  &__back {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4b5563;
+    font-size: 36rpx;
+    line-height: 1;
+  }
+
+  &__title {
+    font-size: 32rpx;
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  &__placeholder {
+    width: 64rpx;
+    height: 64rpx;
+  }
+}
+
+/* Search */
+.au-search-wrap {
+  background: #ffffff;
+  padding: 16rpx 32rpx 20rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.au-search {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 14rpx 24rpx;
+  background: #f9fafb;
+  border-radius: 24rpx;
+  border: 1rpx solid #f3f4f6;
+
+  &__icon {
+    font-size: 28rpx;
+    line-height: 1;
+    color: #9ca3af;
+    flex-shrink: 0;
+  }
+
+  &__input {
+    flex: 1;
+    font-size: 28rpx;
+    color: #1f2937;
+    background: transparent;
+    height: 52rpx;
+  }
+
+  &__clear {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    background: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 20rpx;
+    flex-shrink: 0;
+  }
+}
+
+/* Scroll */
+.au-scroll {
+  flex: 1;
+  height: 0;
+}
+
+/* List */
+.au-list {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* Card */
+.au-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  background: #ffffff;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+
+  &__avatar {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__row1 {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    flex-wrap: wrap;
+  }
+
+  &__row2 {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    margin-top: 8rpx;
+    flex-wrap: wrap;
+  }
+
+  &__name {
+    font-size: 26rpx;
+    font-weight: 500;
+    color: #1f2937;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__phone {
+    font-size: 22rpx;
+    color: #6b7280;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__date {
+    display: block;
+    font-size: 20rpx;
+    color: rgba(107, 114, 128, 0.6);
+    margin-top: 8rpx;
+  }
+}
+
+.au-badge {
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-size: 18rpx;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.au-ban-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx 28rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+  white-space: nowrap;
+
+  &--ban {
+    color: #ef4444;
+    background: #fef2f2;
+  }
+
+  &--unban {
+    color: #059669;
+    background: #ecfdf5;
+  }
+
+  &--loading {
+    opacity: 0.5;
+  }
+}
+
+/* Skeletons */
+.au-skeletons {
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.au-skeleton {
+  height: 144rpx;
+  border-radius: 32rpx;
+  background: #f3f4f6;
+  animation: au-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes au-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Empty */
+.au-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 0;
+  color: #9ca3af;
+  gap: 16rpx;
+
+  &__icon {
+    font-size: 128rpx;
+    color: rgba(107, 114, 128, 0.3);
+    line-height: 1;
+  }
+
+  &__text {
+    font-size: 28rpx;
+  }
+}
+
+/* Pagination */
+.au-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  padding: 24rpx 0;
+
+  &__btn {
+    padding: 14rpx 28rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+    font-size: 24rpx;
+    font-weight: 500;
+    color: #6b7280;
+
+    &--disabled {
+      opacity: 0.4;
+    }
+  }
+
+  &__info {
+    font-size: 24rpx;
+    color: #9ca3af;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.au-spacer {
+  height: 64rpx;
+}

@@ -1,0 +1,123 @@
+@import '../../styles/tokens.scss';
+@import '../../styles/mixins.scss';
+
+.help-sell-detail {
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 160rpx;
+
+  &__hero {
+    background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+    color: #fff;
+    padding: 32rpx;
+  }
+
+  &__title {
+    font-size: 36rpx;
+    font-weight: $fw-bold;
+    display: block;
+    line-height: 1.4;
+  }
+
+  &__price-row {
+    margin-top: 16rpx;
+    display: flex;
+    align-items: baseline;
+    gap: 16rpx;
+  }
+
+  &__price {
+    font-size: 48rpx;
+    font-weight: $fw-bold;
+  }
+
+  &__price-label {
+    font-size: 24rpx;
+    opacity: 0.85;
+  }
+
+  &__card {
+    background: #fff;
+    margin: 24rpx 32rpx;
+    border-radius: 24rpx;
+    padding: 32rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  }
+
+  &__card-title {
+    font-size: 28rpx;
+    font-weight: $fw-bold;
+    color: $fg;
+    margin-bottom: 16rpx;
+    display: block;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16rpx 0;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+    font-size: 26rpx;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__row-label {
+    color: #6b7280;
+  }
+
+  &__row-value {
+    color: $fg;
+    font-weight: $fw-medium;
+  }
+
+  &__commission-tip {
+    background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+    padding: 24rpx;
+    border-radius: 16rpx;
+    font-size: 26rpx;
+    line-height: 1.6;
+    margin-top: 16rpx;
+  }
+
+  &__price-input {
+    background: #f9fafb;
+    border-radius: 12rpx;
+    padding: 20rpx 24rpx;
+    margin-top: 16rpx;
+  }
+
+  &__action-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 24rpx 32rpx;
+    box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+    display: flex;
+    gap: 16rpx;
+  }
+
+  &__btn {
+    flex: 1;
+    height: 88rpx;
+    border-radius: 999rpx;
+    @include flex-center;
+    font-size: 28rpx;
+    font-weight: $fw-bold;
+
+    &--primary {
+      background: linear-gradient(135deg, #c43b3b 0%, #ff7e5f 100%);
+      color: #fff;
+    }
+
+    &--quit {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+  }
+}

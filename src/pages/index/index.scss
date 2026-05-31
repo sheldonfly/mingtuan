@@ -1,0 +1,275 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/mixins' as *;
+
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: $bg;
+  color: $fg;
+  overflow: hidden;
+
+  &__header {
+    flex-shrink: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid $border-2;
+    padding: 30px 32px 0;
+  }
+
+  &__cart-entry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 52px;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: $radius-pill;
+    background: $brand-light;
+    color: $brand-2;
+    font-size: $fs-sm;
+    line-height: 52px;
+    font-weight: $fw-bold;
+    margin: 0 0 0 auto;
+    align-self: flex-start;
+
+    &::after {
+      border: 0;
+    }
+  }
+
+  &__cart-icon {
+    font-size: $fs-md;
+  }
+
+  &__top-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0;
+  }
+
+  &__top-tabs-list {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    min-width: 0;
+  }
+
+  &__top-tab {
+    position: relative;
+    padding: 5px 0 17px;
+
+    &-text {
+      color: $muted;
+      font-size: $fs-lg;
+      font-weight: $fw-bold;
+      transition: color 0.2s;
+    }
+
+    &-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      border-radius: $radius-pill;
+      background: $brand-grad-2;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &.is-active &-text {
+      color: $fg;
+    }
+  }
+
+  &__categories {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.58);
+    border-bottom: 1px solid rgba(33, 24, 18, 0.035);
+    padding: 0;
+
+    &-scroll {
+      display: flex;
+      white-space: nowrap;
+      padding: 22px 32px;
+      @include no-scrollbar;
+    }
+  }
+
+  &__category-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 60px;
+    padding: 0 26px;
+    margin-right: 14px;
+    border-radius: $radius-pill;
+    background: #f6f3f0;
+    color: $muted;
+    font-size: $fs-md;
+    font-weight: $fw-bold;
+    transition: all 0.2s;
+
+    &.is-active {
+      color: $surface;
+      background: $brand-grad;
+      box-shadow: 0 4px 12px rgba(224, 82, 82, 0.18);
+    }
+  }
+
+  &__scroll {
+    flex: 1;
+    min-height: 0;
+    padding-top: 24px;
+  }
+
+  &__loading {
+    @include flex-center;
+    padding: 80px 0;
+    color: $muted-3;
+    font-size: $fs-sm;
+  }
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 30px 32px 22px;
+    color: $muted-3;
+    font-size: 22px;
+
+    &-line {
+      flex: 1;
+      height: 1px;
+      background: $divider-2;
+    }
+
+    &-text {
+      color: rgba(129, 117, 111, 0.6);
+      font-weight: $fw-semibold;
+    }
+  }
+
+  &__empty {
+    @include flex-center;
+    flex-direction: column;
+    padding: 100px 0;
+    color: $muted;
+
+    &-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #f4f2f0;
+      @include flex-center;
+      font-size: 44px;
+      margin-bottom: 14px;
+    }
+
+    &-text {
+      font-size: $fs-sm;
+    }
+  }
+
+  &__bottom-spacer {
+    height: 200px;
+  }
+
+  &__floating {
+    position: fixed;
+    right: 32px;
+    bottom: 200px;
+    z-index: 20;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    @include flex-center;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &--cart {
+      background: $brand;
+      box-shadow: $shadow-floating;
+    }
+
+    &-cart-icon {
+      position: relative;
+      width: 50px;
+      height: 46px;
+    }
+
+    &-cart-handle {
+      position: absolute;
+      left: 4px;
+      top: 9px;
+      width: 17px;
+      height: 5px;
+      border-radius: 999px;
+      background: $surface;
+      transform: rotate(20deg);
+      transform-origin: left center;
+    }
+
+    &-cart-basket {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      width: 31px;
+      height: 19px;
+      border: 5px solid $surface;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    &-cart-wheel {
+      position: absolute;
+      bottom: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: $surface;
+
+      &--left {
+        left: 17px;
+      }
+
+      &--right {
+        right: 7px;
+      }
+    }
+
+    &--top {
+      background: $surface;
+      border: 1px solid $divider;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    &--top &-arrow {
+      color: $fg-soft;
+      font-size: 36px;
+      font-weight: $fw-bold;
+    }
+
+    &-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: $radius-pill;
+      background: $destructive;
+      color: $surface;
+      font-size: 18px;
+      font-weight: $fw-black;
+      @include flex-center;
+    }
+  }
+}
+
+.mt-card {
+  margin: 0 32px 22px;
+}

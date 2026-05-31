@@ -1,0 +1,583 @@
+@import '../../styles/tokens.scss';
+@import '../../styles/mixins.scss';
+
+// ─── 紫色 CTA 渐变 (oklch(0.60 0.22 300) → oklch(0.52 0.18 280)) ───
+$deposit-violet-1: #8d4fcf;
+$deposit-violet-2: #6a3fb0;
+
+// ─── 状态色（与 Tailwind amber/emerald/gray/rose 对齐） ───
+$amber-50: #fffbeb;
+$amber-100: #fef3c7;
+$amber-400: #fbbf24;
+$amber-500: #f59e0b;
+$amber-600: #d97706;
+
+$emerald-50: #ecfdf5;
+$emerald-100: #d1fae5;
+$emerald-400: #34d399;
+$emerald-500: #10b981;
+$emerald-600: #059669;
+
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+
+$rose-50: #fff1f2;
+$rose-500: #f43f5e;
+
+.deposit-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+}
+
+// ─── Header ───
+.deposit-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(12rpx);
+
+  &__btn {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 50%;
+    background: $gray-100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $gray-500;
+    font-size: 32rpx;
+    font-weight: $fw-medium;
+  }
+
+  &__title {
+    font-size: 32rpx;
+    font-weight: $fw-bold;
+    color: $fg;
+  }
+
+  &__placeholder {
+    width: 56rpx;
+    height: 56rpx;
+  }
+}
+
+// ─── 未登录态 ───
+.deposit-empty-login {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 64rpx;
+
+  &__icon {
+    font-size: 96rpx;
+    color: $muted-3;
+    opacity: 0.6;
+    margin-bottom: 32rpx;
+  }
+
+  &__text {
+    font-size: 30rpx;
+    color: $muted;
+    font-weight: $fw-medium;
+    margin-bottom: 48rpx;
+  }
+
+  &__btn {
+    padding: 24rpx 64rpx;
+    border-radius: $radius-md;
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: $fw-semibold;
+    background: linear-gradient(135deg, $deposit-violet-1, $deposit-violet-2);
+    box-shadow: 0 16rpx 32rpx rgba(141, 79, 207, 0.3);
+    line-height: 1.4;
+
+    &::after {
+      border: none;
+    }
+  }
+}
+
+// ─── 主滚动区 ───
+.deposit-scroll {
+  flex: 1;
+  height: 0;
+}
+
+.deposit-content {
+  padding: 32rpx 32rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+// ─── 概览卡 ───
+.deposit-overview {
+  background: #fff;
+  border-radius: $radius-md;
+  padding: 40rpx;
+  box-shadow: $shadow-card;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32rpx;
+  }
+
+  &__title-block {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+  }
+
+  &__icon {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: $radius-sm;
+    background: $amber-50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28rpx;
+    color: $amber-500;
+  }
+
+  &__title {
+    font-size: 28rpx;
+    font-weight: $fw-semibold;
+    color: $fg;
+  }
+
+  &__cta {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    padding: 12rpx 24rpx;
+    border-radius: $radius-sm;
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: $fw-semibold;
+    background: linear-gradient(135deg, $deposit-violet-1, $deposit-violet-2);
+    box-shadow: 0 8rpx 16rpx rgba(141, 79, 207, 0.25);
+  }
+
+  &__cta-icon {
+    font-size: 26rpx;
+    font-weight: $fw-bold;
+    line-height: 1;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24rpx;
+  }
+
+  &__stat {
+    border-radius: $radius-sm;
+    padding: 24rpx 28rpx;
+
+    &--amber {
+      background: rgba(255, 251, 235, 0.6); // amber-50/50
+    }
+
+    &--emerald {
+      background: rgba(236, 253, 245, 0.6); // emerald-50/50
+    }
+  }
+
+  &__stat-row {
+    display: flex;
+    align-items: center;
+    gap: 10rpx;
+    margin-bottom: 14rpx;
+  }
+
+  &__stat-icon {
+    font-size: 26rpx;
+    line-height: 1;
+
+    .deposit-overview__stat--amber & {
+      color: $amber-500;
+    }
+
+    .deposit-overview__stat--emerald & {
+      color: $emerald-500;
+    }
+  }
+
+  &__stat-label {
+    font-size: 22rpx;
+
+    .deposit-overview__stat--amber & {
+      color: rgba(217, 119, 6, 0.7); // amber-600/70
+    }
+
+    .deposit-overview__stat--emerald & {
+      color: rgba(5, 150, 105, 0.7); // emerald-600/70
+    }
+  }
+
+  &__stat-value {
+    font-size: 40rpx;
+    font-weight: $fw-bold;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+
+    .deposit-overview__stat--amber & {
+      color: $amber-600;
+    }
+
+    .deposit-overview__stat--emerald & {
+      color: $emerald-600;
+    }
+  }
+}
+
+// ─── 筛选 ───
+.deposit-filters {
+  width: 100%;
+  white-space: nowrap;
+
+  &__inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 16rpx;
+    padding-bottom: 8rpx;
+  }
+}
+
+.deposit-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-shrink: 0;
+  padding: 12rpx 28rpx;
+  border-radius: $radius-pill;
+  font-size: 24rpx;
+  font-weight: $fw-medium;
+  background: #fff;
+  color: $muted;
+  border: 1rpx solid $gray-100;
+  transition: all 0.2s ease;
+
+  &__count {
+    font-size: 22rpx;
+    font-variant-numeric: tabular-nums;
+    color: rgba(129, 117, 111, 0.5);
+  }
+
+  &.is-active {
+    background: $fg;
+    color: $bg;
+    border-color: $fg;
+
+    .deposit-filter__count {
+      color: rgba(253, 251, 247, 0.6);
+    }
+  }
+}
+
+// ─── 空态 ───
+.deposit-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 128rpx 0;
+  color: $muted;
+
+  &__icon {
+    font-size: 80rpx;
+    opacity: 0.3;
+    margin-bottom: 24rpx;
+  }
+
+  &__text {
+    font-size: 26rpx;
+    color: $muted;
+  }
+}
+
+// ─── 记录列表 ───
+.deposit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.deposit-record {
+  background: #fff;
+  border-radius: $radius-md;
+  padding: 32rpx;
+  box-shadow: $shadow-card;
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16rpx;
+    margin-bottom: 16rpx;
+  }
+
+  &__title-block {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8rpx;
+  }
+
+  &__title {
+    font-size: 26rpx;
+    font-weight: $fw-semibold;
+    color: $fg;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__desc {
+    font-size: 22rpx;
+    color: $muted;
+    line-height: 1.4;
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8rpx;
+    padding: 4rpx 16rpx;
+    border-radius: $radius-pill;
+    font-size: 20rpx;
+    font-weight: $fw-bold;
+    border: 1rpx solid;
+
+    &--amber {
+      background: $amber-50;
+      color: $amber-600;
+      border-color: $amber-100;
+    }
+
+    &--emerald {
+      background: $emerald-50;
+      color: $emerald-600;
+      border-color: $emerald-100;
+    }
+
+    &--gray {
+      background: $gray-50;
+      color: $gray-500;
+      border-color: $gray-100;
+    }
+
+    &--violet {
+      background: $violet-soft;
+      color: $violet;
+      border-color: rgba(118, 81, 209, 0.18);
+    }
+  }
+
+  &__badge-dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 50%;
+
+    &--amber {
+      background: $amber-400;
+    }
+
+    &--emerald {
+      background: $emerald-400;
+    }
+
+    &--gray {
+      background: $gray-400;
+    }
+
+    &--violet {
+      background: $violet;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16rpx;
+    margin-top: 20rpx;
+    padding-top: 20rpx;
+    border-top: 1rpx solid $gray-50;
+  }
+
+  &__times {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4rpx;
+  }
+
+  &__time {
+    font-size: 22rpx;
+    color: $muted;
+    line-height: 1.4;
+  }
+
+  &__amount {
+    font-size: 30rpx;
+    font-weight: $fw-bold;
+    color: $fg;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.deposit-bottom {
+  height: 64rpx;
+}
+
+// ─── 缴纳保证金弹窗 ───
+.deposit-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx;
+
+  &__sheet {
+    width: 100%;
+    max-width: 640rpx;
+    background: #fff;
+    border-radius: $radius-md;
+    padding: 48rpx 40rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+    box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.2);
+  }
+
+  &__title {
+    font-size: 32rpx;
+    font-weight: $fw-bold;
+    color: $fg;
+    text-align: center;
+  }
+
+  &__desc {
+    font-size: 24rpx;
+    color: rgba(129, 117, 111, 0.7);
+    text-align: center;
+    line-height: 1.5;
+    margin-top: -12rpx;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 12rpx;
+  }
+
+  &__label {
+    font-size: 26rpx;
+    font-weight: $fw-medium;
+    color: $fg;
+  }
+
+  &__input {
+    height: 88rpx;
+    padding: 0 24rpx;
+    border-radius: $radius-sm;
+    background: #fff;
+    border: 1rpx solid $divider-2;
+    font-size: 28rpx;
+    color: $fg;
+  }
+
+  &__amount {
+    position: relative;
+    height: 88rpx;
+    border-radius: $radius-sm;
+    background: #fff;
+    border: 1rpx solid $divider-2;
+    display: flex;
+    align-items: center;
+    padding: 0 24rpx;
+  }
+
+  &__amount-prefix {
+    font-size: 28rpx;
+    font-weight: $fw-bold;
+    color: $muted;
+    margin-right: 12rpx;
+  }
+
+  &__amount-input {
+    flex: 1;
+    height: 100%;
+    font-size: 32rpx;
+    font-weight: $fw-bold;
+    color: $fg;
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    padding: 16rpx 24rpx;
+    border-radius: $radius-sm;
+    background: $rose-50;
+    color: $rose-500;
+    font-size: 24rpx;
+    line-height: 1.4;
+  }
+
+  &__error-icon {
+    font-size: 26rpx;
+    flex-shrink: 0;
+  }
+
+  &__confirm {
+    width: 100%;
+    height: 88rpx;
+    padding: 0;
+    border-radius: $radius-sm;
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: $fw-semibold;
+    background: linear-gradient(135deg, $deposit-violet-1, $deposit-violet-2);
+    box-shadow: 0 8rpx 24rpx rgba(141, 79, 207, 0.25);
+    line-height: 88rpx;
+    margin-top: 8rpx;
+
+    &::after {
+      border: none;
+    }
+
+    &[disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  &__cancel {
+    text-align: center;
+    color: $muted;
+    font-size: 26rpx;
+    padding: 16rpx 0;
+  }
+}

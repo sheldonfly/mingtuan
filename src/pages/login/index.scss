@@ -1,0 +1,317 @@
+@import '../../styles/tokens.scss';
+@import '../../styles/mixins.scss';
+
+// 紫色品牌色（对应 oklch(0.55 0.20 300) ≈ 高饱和紫）
+$login-violet: #7651d1;
+$login-violet-2: #6743c0;
+$login-violet-light: #b18de8;
+$login-violet-soft: #f0ebff;
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #b18de8 0%, #ece1ff 40%, $bg 100%);
+
+  &--register {
+    background: linear-gradient(180deg, #b18de8 0%, #ece1ff 45%, $bg 100%);
+  }
+
+  &__scroll {
+    flex: 1;
+    height: 100vh;
+  }
+
+  &__center {
+    flex: 1;
+    @include flex-center;
+    flex-direction: column;
+    padding: 80rpx 32rpx;
+  }
+
+  &__hero {
+    padding: 112rpx 48rpx 64rpx;
+    @include flex-center;
+    flex-direction: column;
+  }
+
+  &__logo {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 48rpx;
+    @include flex-center;
+    background: linear-gradient(135deg, $login-violet, $login-violet-2);
+    box-shadow: 0 12rpx 32rpx rgba(118, 81, 209, 0.32);
+    margin-bottom: 32rpx;
+  }
+
+  &__logo-emoji {
+    font-size: 72rpx;
+    line-height: 1;
+    color: #fff;
+  }
+
+  &__brand {
+    color: #fff;
+    font-size: $fs-3xl;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+    margin-bottom: 8rpx;
+  }
+
+  &__slogan {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: $fs-xs;
+  }
+
+  &__card-wrap {
+    margin: 0 32rpx 48rpx;
+  }
+
+  &__footer {
+    @include flex-center;
+    flex-direction: column;
+    gap: 24rpx;
+    padding: 0 0 64rpx;
+  }
+}
+
+.login-card {
+  background: #fff;
+  border-radius: 48rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(33, 24, 18, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+
+  &__head {
+    @include flex-center;
+    flex-direction: column;
+  }
+
+  &__avatar {
+    width: 128rpx;
+    height: 128rpx;
+    border-radius: 32rpx;
+    @include flex-center;
+    margin-bottom: 24rpx;
+
+    &--violet {
+      background: linear-gradient(135deg, $login-violet, $login-violet-2);
+    }
+  }
+
+  &__avatar-emoji {
+    font-size: 64rpx;
+    color: #fff;
+    line-height: 1;
+  }
+
+  &__title {
+    font-size: $fs-lg;
+    font-weight: $fw-bold;
+    color: $fg;
+  }
+
+  &__subtitle {
+    font-size: $fs-xs;
+    color: $muted;
+    margin-top: 8rpx;
+    text-align: center;
+  }
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    font-size: 26rpx;
+    font-weight: $fw-semibold;
+    color: $fg;
+    margin-bottom: 16rpx;
+  }
+
+  &__label-icon {
+    font-size: 26rpx;
+    color: $login-violet;
+  }
+
+  &__label-tail {
+    font-size: 22rpx;
+    font-weight: $fw-regular;
+    color: $muted;
+    margin-left: 4rpx;
+  }
+
+  &__row {
+    display: flex;
+    align-items: stretch;
+    gap: 16rpx;
+  }
+
+  &__input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    background: #f9fafb;
+    border-radius: 24rpx;
+    padding: 0 28rpx;
+    height: 88rpx;
+    flex: 1;
+
+    &--code {
+      flex: 1;
+    }
+  }
+
+  &__prefix {
+    color: $muted;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    flex-shrink: 0;
+  }
+
+  &__divider {
+    width: 1rpx;
+    height: 32rpx;
+    background: #e5e7eb;
+    flex-shrink: 0;
+  }
+
+  &__input {
+    flex: 1;
+    height: 88rpx;
+    background: transparent;
+    color: $fg;
+    font-size: $fs-sm;
+
+    &--num {
+      @include tabular;
+    }
+
+    &--code {
+      @include tabular;
+      letter-spacing: 4rpx;
+    }
+  }
+
+  &__eye {
+    flex-shrink: 0;
+    color: $muted;
+    font-size: 28rpx;
+    padding: 0 8rpx;
+  }
+
+  &__check {
+    flex-shrink: 0;
+    color: $emerald;
+    font-size: 28rpx;
+  }
+
+  &__hint {
+    margin-top: 12rpx;
+    padding-left: 8rpx;
+    font-size: 22rpx;
+    color: rgba(129, 117, 111, 0.7);
+  }
+}
+
+.login-code-btn {
+  flex-shrink: 0;
+  height: 88rpx;
+  padding: 0 32rpx;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  font-weight: $fw-semibold;
+  color: #fff;
+  background: linear-gradient(135deg, #b687ea, #9a6ce0);
+  border: none;
+  line-height: 88rpx;
+
+  &::after {
+    border: none;
+  }
+
+  &.is-counting {
+    background: $bg-2;
+    color: $muted;
+  }
+
+  &[disabled] {
+    opacity: 0.6;
+  }
+}
+
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 24rpx;
+  background: #fff1f2;
+  color: #f43f5e;
+  font-size: 22rpx;
+
+  &__icon {
+    flex-shrink: 0;
+  }
+}
+
+.login-submit {
+  width: 100%;
+  height: 96rpx;
+  border-radius: 32rpx;
+  color: #fff;
+  font-weight: $fw-semibold;
+  font-size: 30rpx;
+  line-height: 96rpx;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(118, 81, 209, 0.3);
+  margin-top: 8rpx;
+
+  &::after {
+    border: none;
+  }
+
+  &--violet {
+    background: linear-gradient(135deg, $login-violet, $login-violet-2);
+  }
+
+  &[disabled] {
+    opacity: 0.5;
+  }
+}
+
+.login-back {
+  text-align: center;
+  font-size: 22rpx;
+  color: $muted;
+  padding: 16rpx 0 0;
+}
+
+.login-invite-btn {
+  padding: 16rpx 48rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1rpx solid #ede0ff;
+  color: #5d3aa6;
+  font-size: 26rpx;
+  font-weight: $fw-medium;
+}
+
+.login-secure {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: rgba(129, 117, 111, 0.6);
+
+  &__icon {
+    font-size: 22rpx;
+  }
+}

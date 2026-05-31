@@ -1,0 +1,113 @@
+export default defineAppConfig({
+  pages: [
+    'pages/index/index',
+    'pages/orders/index',
+    'pages/group/index',
+    'pages/messages/index',
+    'pages/message-detail/index',
+    'pages/profile/index',
+    'pages/profile-edit/index',
+    'pages/tasks/index',
+    'pages/task-detail/index',
+    'pages/task-publish/index',
+    'pages/task-manage/index',
+    'pages/login/index',
+    'pages/group-publish/index',
+    'pages/group-detail/index',
+    'pages/group-checkout/index',
+    'pages/review-list/index',
+    'pages/verify/index',
+    'pages/wallet/index',
+    'pages/deposit/index',
+    'pages/referral/index',
+    'pages/search/index',
+    'pages/category/index',
+    'pages/group-buy-list/index',
+    'pages/group-buy-detail/index',
+    'pages/coupon-center/index',
+    'pages/merchant-apply/index',
+    'pages/address/index',
+    'pages/address-edit/index',
+    'pages/after-sale/index',
+    'pages/after-sale-detail/index',
+    'pages/after-sale-apply/index',
+    'pages/logistics/index',
+    'pages/my-reviews/index',
+    'pages/review-write/index',
+    'pages/browse-history/index',
+    'pages/order-detail/index',
+    'pages/distribution/index',
+    'pages/payment-methods/index',
+    'pages/admin/index',
+    'pages/admin-users/index',
+    'pages/admin-orders/index',
+    'pages/admin-reviews/index',
+    'pages/admin-agents/index',
+    'pages/admin-agent-withdrawals/index',
+    'pages/admin-agent-rules/index',
+    'pages/admin-agent-tree/index',
+    'pages/admin-agent-commissions/index',
+    'pages/admin-agent-rewards/index',
+    'pages/admin-agent-reports/index',
+    'pages/admin-agent-logs/index',
+    'pages/help-sell-market/index',
+    'pages/help-sell-detail/index',
+    'pages/help-sell-center/index',
+    'pages/lottery-detail/index',
+    'pages/merchant-workspace/index',
+    'pages/red-packet/index',
+    'pages/bargain/index',
+    'pages/points-mall/index',
+    'pages/chat-list/index',
+    'pages/chat-room/index',
+    'pages/discovery/index',
+    'pages/merchant-home/index',
+    'pages/materials/index'
+  ],
+  window: {
+    backgroundTextStyle: 'light',
+    navigationBarBackgroundColor: '#ffffff',
+    navigationBarTitleText: '鸣团网',
+    navigationBarTextStyle: 'black',
+    backgroundColor: '#fdfbf7'
+  },
+  tabBar: {
+    custom: true,
+    color: '#85776d',
+    selectedColor: '#c43b3b',
+    backgroundColor: '#ffffff',
+    borderStyle: 'white',
+    list: [
+      {
+        pagePath: 'pages/index/index',
+        text: '首页',
+        iconPath: 'assets/tabbar/home.png',
+        selectedIconPath: 'assets/tabbar/home-active.png'
+      },
+      {
+        pagePath: 'pages/orders/index',
+        text: '订单',
+        iconPath: 'assets/tabbar/orders.png',
+        selectedIconPath: 'assets/tabbar/orders-active.png'
+      },
+      {
+        pagePath: 'pages/group/index',
+        text: '一键开团',
+        iconPath: 'assets/tabbar/group.png',
+        selectedIconPath: 'assets/tabbar/group-active.png'
+      },
+      {
+        pagePath: 'pages/messages/index',
+        text: '消息',
+        iconPath: 'assets/tabbar/messages.png',
+        selectedIconPath: 'assets/tabbar/messages-active.png'
+      },
+      {
+        pagePath: 'pages/profile/index',
+        text: '我的',
+        iconPath: 'assets/tabbar/profile.png',
+        selectedIconPath: 'assets/tabbar/profile-active.png'
+      }
+    ]
+  }
+});

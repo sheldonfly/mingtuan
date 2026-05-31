@@ -1,0 +1,122 @@
+.mt-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  height: 132px;
+  padding: 10px 0 env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: stretch;
+  box-shadow: 0 -8px 24px rgba(33, 24, 18, 0.04);
+}
+
+.mt-tabbar-item {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  padding-top: 12px;
+  padding-bottom: 4px;
+  color: #85776d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  line-height: 1;
+  font-size: 20px;
+  font-weight: 400;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mt-tabbar-item::after {
+  border: 0;
+}
+
+.mt-tabbar-item.active {
+  color: #c43b3b;
+}
+
+.mt-tabbar-icon-wrap {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  flex: 0 0 40px;
+  display: block;
+}
+
+.mt-tabbar-icon {
+  position: absolute;
+  inset: 0;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+}
+
+.mt-tabbar-icon.is-visible {
+  opacity: 1;
+}
+
+.mt-tabbar-text {
+  display: block;
+  color: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+.mt-tabbar-item.center {
+  transform: translateY(-8px);
+}
+
+.mt-tabbar-center-icon {
+  width: 104px;
+  height: 64px;
+  border-radius: 999px;
+  background: #e05252;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 24px rgba(224, 82, 82, 0.26);
+}
+
+.mt-tabbar-center-icon .mt-tabbar-icon {
+  width: 58px;
+  height: 58px;
+}
+
+.mt-tabbar-plus {
+  color: #ffffff;
+  font-size: 62px;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.mt-tabbar-item.center .mt-tabbar-text {
+  margin-top: 2px;
+  color: #c43b3b;
+}
+
+.mt-tabbar-dot {
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 3px solid #ffffff;
+}

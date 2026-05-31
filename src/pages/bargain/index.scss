@@ -1,0 +1,216 @@
+@import '../../styles/tokens.scss';
+@import '../../styles/mixins.scss';
+
+.bargain {
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 40rpx;
+
+  &__create {
+    background: #fff;
+    margin: 32rpx;
+    border-radius: 20rpx;
+    padding: 28rpx 24rpx;
+  }
+
+  &__title {
+    font-size: 30rpx;
+    font-weight: $fw-bold;
+    color: $fg;
+    display: block;
+    margin-bottom: 16rpx;
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__label {
+    width: 200rpx;
+    font-size: 28rpx;
+    color: $fg;
+  }
+
+  &__input {
+    flex: 1;
+    text-align: right;
+    font-size: 28rpx;
+  }
+
+  &__btn {
+    margin-top: 24rpx;
+    padding: 24rpx 0;
+    border-radius: 16rpx;
+    text-align: center;
+    font-size: 28rpx;
+    background: linear-gradient(135deg, #f97316, #c43b3b);
+    color: #fff;
+
+    &::after {
+      border: none;
+    }
+  }
+
+  &__hero {
+    background: linear-gradient(135deg, #f97316 0%, #c43b3b 100%);
+    color: #fff;
+    padding: 40rpx 32rpx 64rpx;
+  }
+
+  &__product-name {
+    font-size: 32rpx;
+    font-weight: $fw-bold;
+    @include clamp(2);
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: baseline;
+    margin-top: 16rpx;
+    gap: 12rpx;
+  }
+
+  &__current {
+    font-size: 64rpx;
+    font-weight: $fw-bold;
+  }
+
+  &__floor {
+    font-size: 22rpx;
+    opacity: 0.85;
+  }
+
+  &__progress-card {
+    background: #fff;
+    margin: -32rpx 32rpx 0;
+    border-radius: 20rpx;
+    padding: 28rpx 24rpx;
+    box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.06);
+  }
+
+  &__progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 24rpx;
+    color: #6b7280;
+    margin-bottom: 12rpx;
+  }
+
+  &__progress-bar {
+    height: 16rpx;
+    background: #f3f4f6;
+    border-radius: 8rpx;
+    overflow: hidden;
+  }
+
+  &__progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f97316, #c43b3b);
+    border-radius: 8rpx;
+    transition: width 0.3s ease;
+  }
+
+  &__progress-status {
+    display: block;
+    margin-top: 12rpx;
+    font-size: 24rpx;
+    color: #94a3b8;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16rpx;
+    margin: 24rpx 32rpx;
+  }
+
+  &__action {
+    flex: 1;
+    padding: 24rpx 0;
+    border-radius: 16rpx;
+    text-align: center;
+    font-size: 28rpx;
+
+    &--primary {
+      background: linear-gradient(135deg, #f97316, #c43b3b);
+      color: #fff;
+    }
+
+    &--share {
+      background: #fff;
+      color: #c43b3b;
+      border: 1rpx solid #c43b3b;
+    }
+
+    &::after {
+      border: none;
+    }
+  }
+
+  &__records-card {
+    background: #fff;
+    margin: 0 32rpx;
+    border-radius: 20rpx;
+    padding: 28rpx 24rpx;
+  }
+
+  &__record {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__avatar {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: #fef3c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c43b3b;
+    font-weight: $fw-bold;
+    font-size: 26rpx;
+    margin-right: 16rpx;
+  }
+
+  &__record-main {
+    flex: 1;
+  }
+
+  &__record-name {
+    font-size: 28rpx;
+    color: $fg;
+  }
+
+  &__record-time {
+    font-size: 22rpx;
+    color: #94a3b8;
+    margin-top: 4rpx;
+  }
+
+  &__record-cut {
+    color: #c43b3b;
+    font-weight: $fw-bold;
+    font-size: 28rpx;
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 40rpx 0;
+    color: #94a3b8;
+    font-size: 26rpx;
+  }
+}

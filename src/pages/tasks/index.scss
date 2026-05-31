@@ -1,0 +1,462 @@
+@import '../../styles/tokens.scss';
+@import '../../styles/mixins.scss';
+
+// ─── 紫色系（与 task-card 一致） ───
+$violet-50: #f5f3ff;
+$violet-100: #ede9fe;
+$violet-400: #a78bfa;
+$violet-500: #8b5cf6;
+$violet-600: #7c3aed;
+
+$emerald-50: #ecfdf5;
+$emerald-600: #059669;
+
+$task-grad-1: #c5b3eb; // oklch(0.90 0.06 280)
+$task-grad-2: #d4c2eb; // oklch(0.93 0.04 300)
+$task-cta-1: #7951c5;  // oklch(0.55 0.18 290)
+$task-cta-2: #6a45b5;  // oklch(0.50 0.16 300)
+
+.tasks-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $bg;
+}
+
+// ─── Header ───
+.tasks-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.03);
+
+  &__btn {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 50%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    font-size: 32rpx;
+  }
+
+  &__title {
+    font-size: 32rpx;
+    font-weight: $fw-bold;
+    color: $fg;
+  }
+
+  &__publish {
+    padding: 12rpx 24rpx;
+    border-radius: $radius-pill;
+    background: linear-gradient(135deg, $task-cta-1, $task-cta-2);
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: $fw-semibold;
+  }
+}
+
+// ─── 分类 tabs ───
+.tasks-tabs {
+  background: $bg;
+  padding: 16rpx 0 8rpx;
+  white-space: nowrap;
+
+  &__inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 16rpx;
+    padding: 0 32rpx;
+  }
+}
+
+.tasks-tab {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 14rpx 32rpx;
+  border-radius: $radius-pill;
+  font-size: 26rpx;
+  font-weight: $fw-medium;
+  background: #fff;
+  color: $muted;
+  border: 1rpx solid #f3f4f6;
+  transition: all 0.2s ease;
+
+  &.is-active {
+    background: $fg;
+    color: $bg;
+    border-color: $fg;
+  }
+}
+
+// ─── 滚动区 ───
+.tasks-scroll {
+  flex: 1;
+  height: 0;
+}
+
+.tasks-list {
+  padding: 24rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.tasks-bottom {
+  height: 64rpx;
+}
+
+.tasks-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 96rpx 0;
+  color: $muted;
+  font-size: 26rpx;
+}
+
+.tasks-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 128rpx 64rpx;
+  color: $muted;
+
+  &__icon {
+    width: 128rpx;
+    height: 128rpx;
+    border-radius: 50%;
+    background: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24rpx;
+
+    Text {
+      font-size: 48rpx;
+      opacity: 0.4;
+    }
+  }
+
+  &__text {
+    font-size: 28rpx;
+    color: $muted;
+    margin-bottom: 12rpx;
+  }
+
+  &__sub {
+    font-size: 22rpx;
+    color: $muted-3;
+    margin-bottom: 32rpx;
+  }
+
+  &__btn {
+    padding: 20rpx 48rpx;
+    border-radius: $radius-pill;
+    background: linear-gradient(135deg, $task-cta-1, $task-cta-2);
+    color: #fff;
+    font-size: 26rpx;
+    font-weight: $fw-semibold;
+    box-shadow: 0 8rpx 16rpx rgba(121, 81, 197, 0.25);
+  }
+}
+
+// ─── TaskCard ───
+.tc-card {
+  background: #fff;
+  border-radius: $radius-md;
+  margin: 0 32rpx;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.99);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 32rpx 12rpx;
+  }
+
+  &__head-l {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+  }
+
+  &__avatar {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: $radius-sm;
+    background: linear-gradient(135deg, $task-grad-1, $task-grad-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__avatar-icon {
+    font-size: 28rpx;
+    color: $violet-600;
+    line-height: 1;
+  }
+
+  &__tag-row {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+  }
+
+  &__tag {
+    padding: 2rpx 12rpx;
+    border-radius: 8rpx;
+    font-size: 18rpx;
+    font-weight: $fw-semibold;
+    line-height: 1.6;
+
+    &--violet {
+      background: $violet-50;
+      color: $violet-600;
+    }
+
+    &--emerald {
+      background: $emerald-50;
+      color: $emerald-600;
+    }
+
+    &--gray {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+  }
+
+  &__date {
+    font-size: 20rpx;
+    color: rgba(129, 117, 111, 0.6);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__body {
+    padding: 0 32rpx 20rpx;
+  }
+
+  &__title {
+    font-size: 30rpx;
+    font-weight: $fw-semibold;
+    color: $fg;
+    line-height: 1.4;
+    display: block;
+  }
+
+  &__desc {
+    font-size: 24rpx;
+    color: rgba(129, 117, 111, 0.7);
+    line-height: 1.6;
+    margin-top: 8rpx;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__images {
+    padding: 0 32rpx 20rpx;
+    width: 100%;
+
+    &-inner {
+      display: inline-flex;
+      gap: 12rpx;
+    }
+  }
+
+  &__image {
+    width: 144rpx;
+    height: 144rpx;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    background: #f9fafb;
+    flex-shrink: 0;
+
+    &-img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__amount-block {
+    padding: 0 32rpx 20rpx;
+  }
+
+  &__amount-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12rpx;
+  }
+
+  &__amount-label {
+    font-size: 22rpx;
+    font-weight: $fw-bold;
+    color: $violet-600;
+  }
+
+  &__amount-value {
+    font-size: 40rpx;
+    font-weight: $fw-bold;
+    color: $fg;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__share {
+    margin-top: 20rpx;
+  }
+
+  &__share-head {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    margin-bottom: 12rpx;
+  }
+
+  &__share-icon {
+    font-size: 22rpx;
+    color: rgba(129, 117, 111, 0.5);
+  }
+
+  &__share-text {
+    font-size: 20rpx;
+    color: rgba(129, 117, 111, 0.6);
+  }
+
+  &__share-pct {
+    font-size: 20rpx;
+    color: rgba(129, 117, 111, 0.4);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__share-bar {
+    height: 12rpx;
+    border-radius: 6rpx;
+    background: #f3f4f6;
+    overflow: hidden;
+    display: flex;
+  }
+
+  &__share-bar-seg {
+    height: 100%;
+    border-left: 1rpx solid #fff;
+
+    &:first-child {
+      border-left: none;
+    }
+  }
+
+  &__share-bar-rest {
+    height: 100%;
+    background: rgba(229, 231, 235, 0.5);
+  }
+
+  &__share-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4rpx 20rpx;
+    margin-top: 12rpx;
+  }
+
+  &__share-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8rpx;
+  }
+
+  &__share-item-icon {
+    font-size: 22rpx;
+  }
+
+  &__share-item-role {
+    font-size: 20rpx;
+    color: rgba(129, 117, 111, 0.6);
+  }
+
+  &__share-item-pct {
+    font-size: 20rpx;
+    color: rgba(43, 33, 29, 0.7);
+    font-weight: $fw-medium;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16rpx;
+    padding: 16rpx 32rpx;
+    border-top: 1rpx solid #f9fafb;
+  }
+
+  &__foot-l {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__contact-avatar {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    background: $violet-400;
+    color: #fff;
+    font-size: 18rpx;
+    font-weight: $fw-bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__foot-text {
+    font-size: 22rpx;
+    color: $muted;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__foot-name {
+    font-weight: $fw-medium;
+    color: $fg;
+  }
+
+  &__foot-divider {
+    color: #e5e7eb;
+  }
+
+  &__cta {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 4rpx;
+    padding: 12rpx 24rpx;
+    border-radius: $radius-pill;
+    background: linear-gradient(135deg, $task-cta-1, $task-cta-2);
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: $fw-medium;
+  }
+
+  &__cta-arrow {
+    font-size: 26rpx;
+    line-height: 1;
+  }
+}

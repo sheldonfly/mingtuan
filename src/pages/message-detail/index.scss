@@ -1,0 +1,147 @@
+@import '../../styles/tokens.scss';
+
+.md-page {
+  min-height: 100vh;
+  background: $bg;
+}
+
+.md-scroll {
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.md-card {
+  margin: 24rpx;
+  padding: 40rpx 32rpx;
+  border-radius: 32rpx;
+  background: #ffffff;
+  box-shadow: $shadow-card;
+}
+
+.md-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+
+  &--system {
+    background: #edf6ff;
+  }
+
+  &--order {
+    background: #ecf8f3;
+  }
+
+  &--promotion {
+    background: #fff7dd;
+  }
+
+  &--chat {
+    background: #f0ebff;
+  }
+
+  &__text {
+    font-size: 44rpx;
+    line-height: 1;
+  }
+}
+
+.md-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 500;
+  line-height: 50rpx;
+  color: $fg;
+}
+
+.md-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 18rpx;
+
+  &__tag {
+    padding: 6rpx 16rpx;
+    border-radius: 999rpx;
+    background: $brand-light;
+    color: $brand-2;
+    font-size: 22rpx;
+    font-weight: 500;
+  }
+
+  &__time {
+    color: $muted;
+    font-size: 24rpx;
+    line-height: 34rpx;
+  }
+}
+
+.md-divider {
+  height: 2rpx;
+  background: $divider;
+  margin: 32rpx 0;
+}
+
+.md-content {
+  display: block;
+  color: $fg-soft;
+  font-size: 30rpx;
+  line-height: 52rpx;
+  white-space: pre-wrap;
+}
+
+.md-loading,
+.md-empty {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  color: $muted;
+  box-sizing: border-box;
+}
+
+.md-empty {
+  &__icon {
+    font-size: 72rpx;
+    line-height: 1;
+    margin-bottom: 22rpx;
+  }
+
+  &__title {
+    font-size: 32rpx;
+    font-weight: 500;
+    color: $fg;
+    margin-bottom: 12rpx;
+  }
+
+  &__desc {
+    font-size: 24rpx;
+    color: $muted;
+    line-height: 36rpx;
+    text-align: center;
+  }
+
+  &__btn {
+    height: 76rpx;
+    padding: 0 36rpx;
+    border-radius: 999rpx;
+    background: $brand;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26rpx;
+    font-weight: 500;
+    margin-top: 34rpx;
+  }
+}
+
+.md-bottom {
+  height: calc(48rpx + env(safe-area-inset-bottom));
+}

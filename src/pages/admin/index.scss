@@ -1,0 +1,437 @@
+@import '../../app.scss';
+
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #faf6f1;
+}
+
+/* Header */
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1rpx solid rgba(0, 0, 0, 0.03);
+
+  &__back {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4b5563;
+    font-size: 36rpx;
+    line-height: 1;
+  }
+
+  &__title {
+    font-size: 32rpx;
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  &__placeholder {
+    width: 64rpx;
+    height: 64rpx;
+  }
+}
+
+.admin-scroll {
+  flex: 1;
+  height: 0;
+}
+
+/* Banner */
+.admin-banner {
+  margin: 32rpx 32rpx 0;
+  border-radius: 32rpx;
+  padding: 40rpx;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  box-shadow: 0 8rpx 24rpx rgba(124, 58, 237, 0.25);
+
+  &__circle1 {
+    position: absolute;
+    top: -40rpx;
+    right: -40rpx;
+    width: 256rpx;
+    height: 256rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  &__circle2 {
+    position: absolute;
+    bottom: -64rpx;
+    left: -32rpx;
+    width: 192rpx;
+    height: 192rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 24rpx;
+  }
+
+  &__icon-wrap {
+    width: 88rpx;
+    height: 88rpx;
+    border-radius: 24rpx;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    font-size: 44rpx;
+    line-height: 1;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    display: block;
+    font-size: 36rpx;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  &__sub {
+    display: block;
+    margin-top: 6rpx;
+    font-size: 22rpx;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  &__badge {
+    padding: 8rpx 20rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1rpx solid rgba(255, 255, 255, 0.3);
+    font-size: 22rpx;
+    color: #ffffff;
+    line-height: 1;
+  }
+
+  &__rule {
+    position: relative;
+    margin-top: 24rpx;
+    padding: 16rpx 24rpx;
+    border-radius: 16rpx;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 22rpx;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+  }
+}
+
+/* 统计卡片 */
+.admin-stats {
+  margin: 24rpx 32rpx 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.admin-stat {
+  border-radius: 32rpx;
+  border: 1rpx solid #e5e7eb;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(15, 23, 42, 0.05);
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16rpx;
+  }
+
+  &__label {
+    display: block;
+    font-size: 22rpx;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  &__value {
+    display: block;
+    margin-top: 8rpx;
+    font-size: 48rpx;
+    font-weight: 500;
+    color: #0f172a;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__skel {
+    width: 160rpx;
+    height: 56rpx;
+    border-radius: 12rpx;
+    background: #e5e7eb;
+    margin-top: 8rpx;
+    animation: admin-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__icon-wrap {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 24rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    font-size: 36rpx;
+    line-height: 1;
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24rpx;
+    gap: 8rpx;
+  }
+
+  &__desc {
+    font-size: 20rpx;
+    color: #64748b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__arrow {
+    font-size: 26rpx;
+    font-weight: 500;
+  }
+}
+
+@keyframes admin-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* 区块 */
+.admin-section {
+  margin: 40rpx 32rpx 0;
+
+  &--last {
+    margin-bottom: 0;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24rpx;
+  }
+
+  &__title {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #1f2937;
+    display: block;
+    margin-bottom: 24rpx;
+  }
+
+  &__head &__title {
+    margin-bottom: 0;
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    font-size: 24rpx;
+    color: #7c3aed;
+    font-weight: 500;
+    gap: 4rpx;
+  }
+
+  &__more-arrow {
+    font-size: 28rpx;
+    color: #7c3aed;
+    line-height: 1;
+  }
+}
+
+/* 快捷操作 */
+.admin-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx;
+}
+
+.admin-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+
+  &__icon-wrap {
+    position: relative;
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 32rpx;
+    background: #ffffff;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__icon {
+    font-size: 44rpx;
+    line-height: 1;
+    color: #7c3aed;
+  }
+
+  &__badge {
+    position: absolute;
+    top: -6rpx;
+    right: -6rpx;
+    min-width: 40rpx;
+    height: 40rpx;
+    padding: 0 8rpx;
+    border-radius: 999rpx;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 20rpx;
+    font-weight: 500;
+    line-height: 40rpx;
+    text-align: center;
+    box-shadow: 0 0 0 4rpx #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__label {
+    font-size: 22rpx;
+    font-weight: 500;
+    color: #1f2937;
+    text-align: center;
+  }
+}
+
+/* 订单列表 */
+.admin-orders-list {
+  background: #ffffff;
+  border-radius: 32rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+
+  &__skeleton {
+    padding: 24rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+  }
+
+  &__skel-item {
+    height: 80rpx;
+    border-radius: 16rpx;
+    background: #f3f4f6;
+    animation: admin-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80rpx 0;
+    color: #9ca3af;
+    gap: 16rpx;
+    font-size: 26rpx;
+  }
+
+  &__empty-icon {
+    font-size: 80rpx;
+    color: rgba(107, 114, 128, 0.3);
+    line-height: 1;
+  }
+}
+
+.admin-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  border-bottom: 1rpx solid #f9fafb;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__no {
+    display: block;
+    font-size: 24rpx;
+    font-weight: 500;
+    color: #1f2937;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__product {
+    display: block;
+    margin-top: 4rpx;
+    font-size: 20rpx;
+    color: #6b7280;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    flex-shrink: 0;
+    margin-left: 24rpx;
+  }
+
+  &__amount {
+    font-size: 26rpx;
+    font-weight: 500;
+    color: #1f2937;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__status {
+    padding: 6rpx 16rpx;
+    border-radius: 999rpx;
+    font-size: 20rpx;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+
+.admin-bottom-spacer {
+  height: 64rpx;
+}

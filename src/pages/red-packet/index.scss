@@ -1,0 +1,201 @@
+@import '../../styles/tokens.scss';
+@import '../../styles/mixins.scss';
+
+.red-packet {
+  min-height: 100vh;
+  background: $bg;
+  padding-bottom: 40rpx;
+
+  &__hero {
+    background: linear-gradient(135deg, #c43b3b 0%, #f97316 100%);
+    color: #fff;
+    padding: 40rpx 32rpx 60rpx;
+  }
+
+  &__hero-title {
+    font-size: 32rpx;
+    font-weight: $fw-bold;
+    display: block;
+  }
+
+  &__hero-sub {
+    font-size: 24rpx;
+    opacity: 0.9;
+    margin-top: 8rpx;
+    display: block;
+  }
+
+  &__claim-card {
+    background: #fff;
+    margin: -32rpx 32rpx 0;
+    border-radius: 20rpx;
+    padding: 28rpx 24rpx;
+    box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+  }
+
+  &__claim-row {
+    display: flex;
+    gap: 16rpx;
+    align-items: center;
+  }
+
+  &__claim-input {
+    flex: 1;
+    background: #f9fafb;
+    border-radius: 14rpx;
+    padding: 18rpx 20rpx;
+    font-size: 26rpx;
+  }
+
+  &__claim-btn {
+    background: linear-gradient(135deg, #c43b3b, #f97316);
+    color: #fff;
+    font-size: 26rpx;
+    padding: 18rpx 32rpx;
+    border-radius: 14rpx;
+
+    &::after {
+      border: none;
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    background: #fff;
+    margin: 32rpx 32rpx 0;
+    border-radius: 20rpx 20rpx 0 0;
+    padding: 0 16rpx;
+  }
+
+  &__tab {
+    flex: 1;
+    padding: 24rpx 0;
+    text-align: center;
+    font-size: 28rpx;
+    color: #6b7280;
+
+    &--active {
+      color: #c43b3b;
+      font-weight: $fw-bold;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 8rpx;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40rpx;
+        height: 4rpx;
+        background: #c43b3b;
+        border-radius: 2rpx;
+      }
+    }
+  }
+
+  &__list {
+    background: #fff;
+    margin: 0 32rpx;
+    border-radius: 0 0 20rpx 20rpx;
+    padding: 8rpx 24rpx 24rpx;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__item-icon {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 16rpx;
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40rpx;
+    margin-right: 20rpx;
+  }
+
+  &__item-main {
+    flex: 1;
+  }
+
+  &__item-name {
+    font-size: 28rpx;
+    color: $fg;
+    font-weight: $fw-bold;
+    @include clamp(1);
+  }
+
+  &__item-meta {
+    font-size: 22rpx;
+    color: #94a3b8;
+    margin-top: 6rpx;
+  }
+
+  &__item-amount {
+    color: #c43b3b;
+    font-size: 36rpx;
+    font-weight: $fw-bold;
+    margin-left: 16rpx;
+  }
+
+  &__create-card {
+    background: #fff;
+    margin: 0 32rpx;
+    border-radius: 20rpx;
+    padding: 28rpx 24rpx;
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid rgba(0, 0, 0, 0.04);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__label {
+    width: 200rpx;
+    font-size: 28rpx;
+    color: $fg;
+  }
+
+  &__input {
+    flex: 1;
+    text-align: right;
+    font-size: 28rpx;
+    color: #1f2937;
+  }
+
+  &__create-btn {
+    background: linear-gradient(135deg, #c43b3b, #f97316);
+    color: #fff;
+    font-size: 28rpx;
+    padding: 24rpx 0;
+    border-radius: 16rpx;
+    margin-top: 24rpx;
+    text-align: center;
+
+    &::after {
+      border: none;
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 60rpx 0;
+    color: #94a3b8;
+    font-size: 26rpx;
+  }
+}

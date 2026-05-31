@@ -1,0 +1,250 @@
+.addr-page {
+  position: relative;
+  min-height: 100vh;
+  background: #f7f7f8;
+  padding-bottom: calc(148rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.addr-content {
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+
+  &__pad {
+    height: 32rpx;
+  }
+}
+
+.addr-loading {
+  min-height: 420rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__icon {
+    font-size: 44rpx;
+    color: #9ca3af;
+    animation: addr-spin 1s linear infinite;
+  }
+}
+
+@keyframes addr-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.addr-empty {
+  min-height: 520rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 24rpx;
+  box-sizing: border-box;
+
+  &__icon {
+    width: 128rpx;
+    height: 128rpx;
+    border-radius: 64rpx;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12rpx 32rpx rgba(15, 23, 42, 0.06);
+    margin-bottom: 28rpx;
+  }
+
+  &__icon-text {
+    font-size: 52rpx;
+  }
+
+  &__title {
+    font-size: 30rpx;
+    line-height: 42rpx;
+    font-weight: 500;
+    color: #1f2937;
+  }
+
+  &__sub {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    line-height: 34rpx;
+    color: #9ca3af;
+  }
+}
+
+.addr-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  box-shadow: 0 10rpx 28rpx rgba(15, 23, 42, 0.05);
+  border: 1rpx solid rgba(15, 23, 42, 0.04);
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20rpx;
+  }
+
+  &__icon-wrap {
+    width: 72rpx;
+    height: 72rpx;
+    border-radius: 36rpx;
+    background: #fff1f2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    font-size: 34rpx;
+    line-height: 1;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin-bottom: 12rpx;
+  }
+
+  &__name {
+    font-size: 30rpx;
+    line-height: 42rpx;
+    font-weight: 500;
+    color: #111827;
+  }
+
+  &__phone {
+    font-size: 26rpx;
+    line-height: 36rpx;
+    color: #6b7280;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__default {
+    height: 34rpx;
+    padding: 0 14rpx;
+    border-radius: 999rpx;
+    background: #fee2e2;
+    display: flex;
+    align-items: center;
+  }
+
+  &__default-text {
+    font-size: 20rpx;
+    line-height: 28rpx;
+    color: #dc2626;
+    font-weight: 500;
+  }
+
+  &__detail {
+    display: block;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    color: #4b5563;
+  }
+
+  &__actions {
+    margin-top: 24rpx;
+    padding-top: 22rpx;
+    border-top: 1rpx solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16rpx;
+  }
+
+  &__action {
+    min-height: 48rpx;
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    color: #6b7280;
+
+    &--danger {
+      color: #dc2626;
+    }
+  }
+
+  &__action-icon {
+    font-size: 24rpx;
+    line-height: 1;
+  }
+
+  &__action-text {
+    font-size: 24rpx;
+    line-height: 34rpx;
+    color: currentColor;
+  }
+
+  &__radio {
+    width: 32rpx;
+    height: 32rpx;
+    border-radius: 16rpx;
+    border: 3rpx solid #d1d5db;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--on {
+      border-color: #e04444;
+      background: #e04444;
+    }
+  }
+
+  &__radio-check {
+    font-size: 20rpx;
+    line-height: 1;
+    color: #fff;
+    font-weight: 500;
+  }
+}
+
+.addr-fab {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 20rpx 28rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1rpx solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 -12rpx 32rpx rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+
+  &__btn {
+    height: 88rpx;
+    border-radius: 44rpx;
+    background: #e04444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12rpx;
+    box-shadow: 0 12rpx 24rpx rgba(224, 68, 68, 0.22);
+  }
+
+  &__plus {
+    font-size: 38rpx;
+    line-height: 1;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  &__text {
+    font-size: 30rpx;
+    line-height: 42rpx;
+    color: #fff;
+    font-weight: 500;
+  }
+}
